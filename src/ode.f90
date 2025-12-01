@@ -1,0 +1,32 @@
+MODULE ODE_MOD
+    IMPLICIT NONE
+
+CONTAINS
+
+    SUBROUTINE DUFFING(F, T, X, ALPHA, BETA, GAMMA, MU, OMEGA)
+            IMPLICIT NONE
+
+            !ARGUMENTS WHITCH BELONG TO THE SUBROUTINE
+            INTEGER :: I, N = 2
+
+            !ARGUMENTS WHITCH COME INTO THE SUBROUTINE
+            DOUBLE PRECISION,DIMENSION(1:6), INTENT(IN) :: X
+            DOUBLE PRECISION,INTENT(IN) :: T, ALPHA, BETA, GAMMA, MU, OMEGA
+
+            !ARGUMENTS WHITCH COME OUT OF THE SUBROUTINE
+            DOUBLE PRECISION,DIMENSION(1:6),INTENT(OUT) :: F
+
+            !NON-LINEAR SYSTEM
+
+            F(1) = X(2)
+            F(2) = (MU*DSIN(OMEGA*T)) - ALPHA*X(2) - GAMMA*X(1) - BETA*(X(1)*X(1)*X(1))
+
+            !LINEAR SYSTEM
+            DO I = 1, N
+                F(2 + I) = X(4 + I)
+                F(4 + I) = (-GAMMA - 3*BETA*X(1)*X(1))*X(2 + I) - ALPHA*X(4 + I)
+            END DO
+
+    END SUBROUTINE DUFFING
+
+END MODULE ODE_MOD

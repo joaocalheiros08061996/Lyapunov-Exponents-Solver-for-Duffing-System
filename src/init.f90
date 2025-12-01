@@ -1,0 +1,56 @@
+MODULE INITIALIZATION_MOD
+    USE PARAMETERS_MOD
+    IMPLICIT NONE 
+
+CONTAINS 
+
+    SUBROUTINE INITIALIZE_PAR_WRAPPER(ALPHA_C, BETA_C, GAMMA_C, MU_C, OMEGA_C, T_C,& 
+                                        N_c, NN_C, NO_SECAO_C, NO_DIV_C, NO_PER_C,T_TRANS_C)
+        IMPLICIT NONE
+
+        !INTENT IN VARIABLES
+        INTEGER, INTENT(IN) :: N_c, NN_C, NO_SECAO_C, NO_DIV_C, NO_PER_C,T_TRANS_C
+        DOUBLE PRECISION, INTENT(IN) :: ALPHA_C, BETA_C, GAMMA_C, MU_C, OMEGA_C, T_C
+
+        ALPHA = ALPHA_C
+        BETA = BETA_C
+        GAMMA = GAMMA_C
+        MU = MU_C
+        OMEGA = OMEGA_C
+        T = T_C
+        N = N_C
+        NN = NN_C
+        NO_SECAO = NO_SECAO_C
+        NO_DIV = NO_DIV_C
+        NO_PER = NO_PER_C
+        T_TRANS = T_TRANS_C
+
+    END SUBROUTINE INITIALIZE_PAR_WRAPPER
+
+
+    SUBROUTINE INITIALIZE_ARRAYS()
+        IMPLICIT NONE 
+        !LOCAL VARIABLES
+        INTEGER :: I
+        !INITIALIZE CONDITIONS FOR NON-LINEAR SYSTEM
+
+        DO I=1,N
+            X(I) = 0.0D0
+        END DO
+
+        !INITIALIZE CONDITIONS FOR LINEAR SYSTEM (ORTHONORMAL FRAME)
+
+        DO I=(N+1),NN
+            X(I) = 0.0D0
+        END DO
+
+        DO I=1,N
+            X((N+1)*I) = 1.0D0
+            CUM(I) = 0.0D0
+        END DO
+
+    END SUBROUTINE INITIALIZE_ARRAYS
+
+END MODULE INITIALIZATION_MOD
+    
+    

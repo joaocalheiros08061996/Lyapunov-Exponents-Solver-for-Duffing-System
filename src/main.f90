@@ -1,0 +1,50 @@
+PROGRAM MAIN
+    USE PARAMETERS_MOD
+    USE IO_MOD
+    USE INITIALIZATION_MOD
+    USE INTEGRATOR_MOD
+    USE LYAPUNOV_MOD
+    IMPLICIT NONE 
+
+    ! VARIABLE DECLARATION
+    INTEGER :: J, TT
+
+    CALL LER_PARAMETROS()
+    CALL INITIALIZE_ARRAYS()
+
+    ! OPEN THE FILES WHICH WILL BE PRINT THE DATA
+    OPEN(1,FILE = "RK4.DAT")
+    OPEN(2,FILE = "POINCARE.DAT")
+    OPEN(3,FILE = "PERIODIC.DAT")
+    OPEN(4,FILE = "LYAPUNOV.DAT")
+
+    DO J = 0, NO_PER - 1, 1
+        DO TT = 0, NO_DIV - 1, 1
+
+        CALL INTEGRATOR()
+        WRITE(1,*) T, X
+
+        IF(J > T_TRANS) THEN
+
+            WRITE(3,*) T,X
+
+            CALL LYAPUNOV()
+            WRITE(4,*) T, EXPONENTS
+
+            IF(TT==NO_SECAO) THEN
+                WRITE(2,*) T,X
+            END IF
+
+        END IF
+
+        END DO
+    END DO
+
+    CLOSE(1)
+    CLOSE(2)
+    CLOSE(3)
+    CLOSE(4)
+
+    WRITE(*,*) 'SIMULATION EXECUTED'
+
+END PROGRAM MAIN
